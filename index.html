@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>❤️ Pour ma Darcelle ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{background:pink;text-align:center;padding:20px;font-family:Arial;overflow-x:hidden;}
+.container{background:white;border-radius:20px;padding:25px;margin:auto;max-width:600px;box-shadow:0 10px 30px rgba(255,0,100,0.2);}
+h1{color:#ff4081;font-size:28px;}
+.compte{display:flex;justify-content:center;gap:10px;margin:30px 0;flex-wrap:wrap;}
+.temps{background:#ff4081;color:white;padding:15px;border-radius:10px;min-width:80px;}
+.nombre{font-size:32px;font-weight:bold;}
+.texte{font-size:14px;margin-top:5px;}
+.message{background:#fff5f9;padding:20px;border-radius:15px;margin:20px 0;text-align:left;line-height:1.6;}
+.coeur{font-size:50px;color:red;animation:pulse 1s infinite;margin:20px;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.3);}100%{transform:scale(1);}}
+button{background:#ff4081;color:white;border:none;padding:15px 30px;font-size:18px;border-radius:50px;margin:10px;cursor:pointer;width:100%;max-width:300px;}
+.volume-container{margin-top:15px;display:flex;align-items:center;justify-content:center;gap:10px;}
+.volume-slider{width:150px;}
+
+/* Animation pour les cœurs qui tombent */
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+<body>
+ <!-- GRAND BOUTON TRÈS VISIBLE -->
+  <button id="playButton" style="background:linear-gradient(to right, #ff4081, #ff7bac); padding:20px 40px; font-size:24px; margin:30px auto;">
+    🎶 DÉMARRER LA MUSIQUE 
+  </button>
+  
+  <!-- Contrôles cachés au début -->
+  <div id="controls" style="display:none; margin:25px 0; padding:20px; background:#f0f8ff; border-radius:15px;">
+    <h3 style="color:#ff4081; margin-bottom:15px;"> Nothing in the world can diminish the way I feel about you  </h3>
+    
+    <div style="margin-top:15px;">
+      <button onclick="pauseMusic()">⏸️ Pause</button>
+      <button onclick="restartMusic()">↻ Recommencer</button>
+    </div>
+    
+    <div class="volume-container">
+      <span style="font-size:20px;">🔊</span>
+      <input type="range" min="0" max="100" value="70" class="volume-slider" id="volumeSlider">
+      <span id="volumeText">70%</span>
+    </div>
+    
+    <p id="status" style="margin-top:15px; font-size:14px; color:#4CAF50;">
+      ✅ Musique en lecture...
+    </p>
+  </div>
+  
+  <p style="margin-top:30px;color:#888;font-size:14px;">✨ Spécialement pour ma Darcelle ! </p>
+</div>
+
+<div class="container">
+  <div class="coeur">❤️</div>
+  <h1>Une pensée à ma copine !</h1>
+  <p>Un petit message de la part de ton cœur</p>
+  
+    <div class="message">
+    <p>💝 <b>Pour toi,</b></p>
+    <p>Je t'aime plus que tu ne peux l'imaginer</p>
+    <p>Deux ans ensemble et chaque jour me fait réaliser encore plus à quel point tu es incroyable. Je sais que j'ai pas toujours été là comme j'aurais dû et pour ça, je suis désolé. La distance entre nous m'a pesé plus que tu ne peux imaginer, mais une chose est sûre : elle n'a pas diminué l'amour que j'ai pour toi. Au contraire, ça m'a fait comprendre que peu importe où je suis, tu es toujours avec moi, dans mon cœur.</p>
+    <p>Je veux que tu saches que tu es la seule, l'unique, celle qui compte le plus pour moi. Je n'ai aucune envie de te partager avec qui que ce soit d'autre et je veux passer le reste de ma vie à te rendre heureuse. T'es la personne dont j'ai besoin quand j'suis en colère, quand j'suis triste, quand j'ai envie de me confier, quand j'ai envie qu'une personne me tienne la main...<p>
+    <p>Même à 10 mille kilomètres tu restes ma préférée <p>
+    <p>T'es ma moitié, ma reuss,  ma partenaire, ma meilleure amie, mon antidote, mon cœur, bref mon tout. Je t'aime de tout mon être.<p>
+
+    <p>[Israel Mbwebwe ] </p>
+    
+  </div>
+
+<!-- Élément audio avec VOTRE LIEN DROPBOX -->
+<audio id="musicPlayer" loop preload="auto">
+  <source src="https://dl.dropboxusercontent.com/scl/fi/3fr3xefq0zyxihr91fv7j/Pour-que-tu-m-aimes-version-Darcelle.mp3?rlkey=ncij4eacq534s0eyj7ts089ol&st=9fqhir9o&dl" type="audio/mpeg">
+</audio>
+
+<script>
+// ===========================================
+// 1. INITIALISATION DES VARIABLES
+// ===========================================
+let musicPlayer = document.getElementById('musicPlayer');
+let playButton = document.getElementById('playButton');
+let controls = document.getElementById('controls');
+let volumeSlider = document.getElementById('volumeSlider');
+let volumeText = document.getElementById('volumeText');
+let statusText = document.getElementById('status');
+
+// ===========================================
+// 2. GESTION DE LA MUSIQUE
+// ===========================================
+
+// Quand on clique sur le grand bouton
+playButton.addEventListener('click', async function() {
+  playButton.style.display = 'none';
+  controls.style.display = 'block';
+  await startMusic();
+  addHearts();
+});
+
+// Fonction pour démarrer la musique
+async function startMusic() {
+  try {
+    musicPlayer.currentTime = 0;
+    musicPlayer.muted = false;
+    musicPlayer.volume = volumeSlider ? volumeSlider.value / 100 : 0.7;
+    await musicPlayer.play();
+    
+    if (statusText) {
+      statusText.innerHTML = "✅ Musique en lecture";
+      statusText.style.color = "#4CAF50";
+    }
+  } catch (error) {
+    console.log("Erreur:", error);
+    if (statusText) {
+      statusText.innerHTML = "❌ Problème de lecture. Clique sur 'Recommencer'.";
+      statusText.style.color = "#ff4081";
+    }
+    // Réafficher le bouton principal en cas d'erreur
+    playButton.style.display = 'block';
+    controls.style.display = 'none';
+  }
+}
+
+function pauseMusic() {
+  musicPlayer.pause();
+  if (statusText) {
+    statusText.innerHTML = "⏸️ Musique en pause";
+    statusText.style.color = "#ff9800";
+  }
+}
+
+function restartMusic() {
+  musicPlayer.currentTime = 0;
+  startMusic();
+}
+
+// Contrôle du volume
+if (volumeSlider && volumeText) {
+  volumeSlider.addEventListener('input', function() {
+    let volume = this.value / 100;
+    musicPlayer.volume = volume;
+    volumeText.textContent = this.value + "%";
+  });
+  musicPlayer.volume = volumeSlider.value / 100;
+}
+
+
+
+// ===========================================
+// 4. CŒURS ANIMÉS
+// ===========================================
+function addHearts() {
+  for (let i = 0; i < 500; i++) {
+    setTimeout(function() {
+      let heart = document.createElement('div');
+      heart.innerHTML = '❤️';
+      heart.style.position = 'fixed';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = '-50px';
+      heart.style.fontSize = (20 + Math.random() * 40) + 'px';
+      heart.style.opacity = '0.7';
+      heart.style.zIndex = '-1';
+      heart.style.animation = `fall ${8 + Math.random() * 15}s linear infinite`;
+      document.body.appendChild(heart);
+    }, i * 200);
+  }
+}
+
+// Cœurs au démarrage
+for (let i = 0; i < 100; i++) {
+  let heart = document.createElement('div');
+  heart.innerHTML = '❤️';
+  heart.style.position = 'fixed';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.top = '-50px';
+  heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+  heart.style.opacity = '0.5';
+  heart.style.zIndex = '-1';
+  heart.style.animation = `fall ${10 + Math.random() * 20}s linear infinite`;
+  document.body.appendChild(heart);
+}
+
+// ===========================================
+// 5. DÉMARRAGE
+// ===========================================
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+setTimeout(function() {
+  if (playButton.style.display !== 'none' && statusText) {
+    statusText.innerHTML = "🎵 Clique sur le bouton rose pour écouter notre chanson";
+  }
+}, 5000);
+
+// ===========================================
+// 6. GESTION DES ERREURS
+// ===========================================
+musicPlayer.addEventListener('error', function() {
+  console.log("Erreur de chargement audio");
+  if (statusText) {
+    statusText.innerHTML = "❌ Impossible de charger la musique. Vérifiez votre connexion.";
+    statusText.style.color = "#ff4081";
+  }
+});
+
+musicPlayer.addEventListener('canplaythrough', function() {
+  console.log("Musique prête à être jouée");
+  if (statusText && playButton.style.display !== 'none') {
+    statusText.innerHTML = "🎵 Prêt à écouter notre chanson";
+  }
+});
+</script>
+
+</body>
+</html>
